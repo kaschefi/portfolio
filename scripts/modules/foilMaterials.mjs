@@ -220,7 +220,7 @@ export function applyFoilAndMaterialPatches(rawCode) {
     const W = 384, H = 1536;
     const t = o.getContext("2d");
     t.setTransform(o.width / W, 0, 0, o.height / H, 0, 0);
-    const foilColor = (e.id === "xcode" || e.id === "codex" || e.id === "claude-code") ? (e.foil || "#efc16d") : "#ffffff";
+    const foilColor = (e.id === "xcode" || e.id === "codex" || e.id === "claude-code" || e.id === "pacman-rl") ? (e.foil || "#efc16d") : "#ffffff";
     t.clearRect(0, 0, W, H);
     t.fillStyle = foilColor;
     t.strokeStyle = foilColor;
@@ -338,7 +338,7 @@ export function applyFoilAndMaterialPatches(rawCode) {
     const o = document.createElement("canvas");
     o.width = 512, o.height = 768;
     const t = o.getContext("2d");
-    const foilColor = (e.id === "xcode" || e.id === "codex" || e.id === "claude-code") ? (e.foil || "#efc16d") : "#ffffff";
+    const foilColor = (e.id === "xcode" || e.id === "codex" || e.id === "claude-code" || e.id === "pacman-rl") ? (e.foil || "#efc16d") : "#ffffff";
     t.clearRect(0, 0, o.width, o.height);
     t.fillStyle = foilColor;
     t.strokeStyle = foilColor;
@@ -390,7 +390,7 @@ export function applyFoilAndMaterialPatches(rawCode) {
   code = code.replace(
     /po\s*=\s*new l\.MeshPhysicalMaterial\(\{[\s\S]*?polygonOffsetFactor:\s*-2\s*\}\)/,
     `po = new l.MeshPhysicalMaterial({
-      color: e.id === "cursor" ? 0x111310 : (e.id === "figma" ? 0x860d0d : (e.id === "claude-code" ? 0xefc16d : 0xffffff)),
+      color: e.id === "cursor" ? 0x111310 : (e.id === "figma" ? 0x860d0d : (e.id === "claude-code" ? 0xefc16d : (e.id === "pacman-rl" ? 0xffe047 : 0xffffff))),
       map: N,
       alphaMap: N,
       bumpMap: Dr,
@@ -411,7 +411,7 @@ export function applyFoilAndMaterialPatches(rawCode) {
   code = code.replace(
     /ho\s*=\s*new l\.MeshPhysicalMaterial\(\{[\s\S]*?side:\s*l\.DoubleSide\s*\}\)/,
     `ho = new l.MeshPhysicalMaterial({
-      color: e.id === "cursor" ? 0x111310 : (e.id === "figma" ? 0x860d0d : (e.id === "claude-code" ? 0xefc16d : 0xffffff)),
+      color: e.id === "cursor" ? 0x111310 : (e.id === "figma" ? 0x860d0d : (e.id === "claude-code" ? 0xefc16d : (e.id === "pacman-rl" ? 0xffe047 : 0xffffff))),
       map: je,
       alphaMap: je,
       bumpMap: Kr,
@@ -433,7 +433,7 @@ export function applyFoilAndMaterialPatches(rawCode) {
   code = code.replace(
     /go\s*=\s*new l\.MeshPhysicalMaterial\(\{[\s\S]*?side:\s*l\.DoubleSide\s*\}\)/,
     `go = new l.MeshPhysicalMaterial({
-      color: e.id === "cursor" ? 0x111310 : (e.id === "figma" ? 0x860d0d : (e.id === "claude-code" ? 0xefc16d : 0xffffff)),
+      color: e.id === "cursor" ? 0x111310 : (e.id === "figma" ? 0x860d0d : (e.id === "claude-code" ? 0xefc16d : (e.id === "pacman-rl" ? 0xffe047 : 0xffffff))),
       map: xt,
       alphaMap: xt,
       bumpMap: kr,

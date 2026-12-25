@@ -127,7 +127,7 @@ export const BookshelfHUD: React.FC<BookshelfHUDProps> = ({
 
   const handleNextExpandedPage = () => {
     sound.playPageTurn();
-    setExpandedPage((prev) => Math.min(5, prev + 1));
+    setExpandedPage((prev) => Math.min(Math.max(volume.pages?.length || 1, 1), prev + 1));
   };
 
   const handlePrevExpandedPage = () => {
@@ -163,7 +163,8 @@ export const BookshelfHUD: React.FC<BookshelfHUDProps> = ({
   // Resolve Active Page Content directly from unified volume.pages
   const activePageNumber = isExpanded ? expandedPage : sceneState.page;
   const pages = volume.pages || [];
-  const activePageIdx = Math.min(Math.max(activePageNumber, 1), Math.max(pages.length, 1)) - 1;
+  const totalPages = Math.max(pages.length, 1);
+  const activePageIdx = Math.min(Math.max(activePageNumber, 1), totalPages) - 1;
   const richContent: BookPageSpread | undefined = pages[activePageIdx];
 
   const getPageTitle = (page: number) => {
@@ -434,14 +435,14 @@ export const BookshelfHUD: React.FC<BookshelfHUDProps> = ({
               {(sceneState.isOpen || isExpanded) ? getPageTitle(activePageNumber) : 'Closed'}
             </strong>
             <span id="hud-page-counter">
-              {(sceneState.isOpen || isExpanded) ? `Spread 0${activePageNumber} / 05` : 'Click book to open'}
+              {(sceneState.isOpen || isExpanded) ? `Spread ${pad(activePageNumber)} / ${pad(totalPages)}` : 'Click book to open'}
             </span>
           </p>
           <button
             className="page-button"
             id="hud-next-page"
             onClick={isExpanded ? handleNextExpandedPage : handleNextPage}
-            disabled={isExpanded ? expandedPage >= 5 : (!sceneState.isOpen || sceneState.page >= 5)}
+            disabled={isExpanded ? expandedPage >= totalPages : (!sceneState.isOpen || sceneState.page >= totalPages)}
             type="button"
             aria-label="Next sample page"
           >

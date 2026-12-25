@@ -73,10 +73,10 @@ export function generateVolumePages(volume: VolumeProject): BookPageSpread[] {
   });
 
   // =========================================================================================
-  // SPREADS 02 - 05: CHAPTERS 01 TO 04
+  // SPREADS 02+: ALL CHAPTERS FROM JSON
   // =========================================================================================
   const chapters = volume.chapters || [];
-  const maxChapters = Math.min(Math.max(chapters.length, 1), 4);
+  const maxChapters = Math.max(chapters.length, 1);
 
   for (let i = 0; i < maxChapters; i++) {
     const ch = chapters[i];

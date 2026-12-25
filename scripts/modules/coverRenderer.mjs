@@ -341,6 +341,86 @@ export function applyCoverPatches(code) {
       return texture;
     }
 
+    // --- Custom Volume 07: Pac-Man RL (pacman-rl) ---
+    if (e.id === "pacman-rl") {
+      const renderPacmanCover = () => {
+        beginFrame();
+        const r = ye(pe(e.id) + e.seed);
+        t.fillStyle = e.color || "#8f1d5e";
+        t.fillRect(0, 0, W, H);
+
+        const a = t.createLinearGradient(0, 0, W, 0);
+        a.addColorStop(0, "rgba(0,0,0,0.50)");
+        a.addColorStop(0.06, "rgba(0,0,0,0.16)");
+        a.addColorStop(0.12, "rgba(0,0,0,0.0)");
+        a.addColorStop(0.96, "rgba(0,0,0,0.14)");
+        a.addColorStop(1, "rgba(0,0,0,0.50)");
+        t.fillStyle = a;
+        t.fillRect(0, 0, W, H);
+
+        drawClothGrain(r, 0.04, 0.018);
+        drawHingeCrease(0.55, 0.06);
+
+        t.fillStyle = e.foil || "#ffe047";
+        t.textAlign = "left";
+        t.textBaseline = "alphabetic";
+        t.font = '600 15px Inter, "Helvetica Neue", Arial, sans-serif';
+        t.letterSpacing = "3px";
+        t.fillText("WORKING VOLUMES  /  07", 64, 88);
+        t.strokeStyle = e.foil || "#ffe047";
+        t.lineWidth = 2;
+        t.beginPath();
+        t.moveTo(64, 102);
+        t.lineTo(260, 102);
+        t.stroke();
+
+        const cx = W / 2;
+        const cy = 505;
+        if (typeof customPacmanCoverImg !== "undefined" && customPacmanCoverImg && customPacmanCoverImg.naturalWidth > 0) {
+          const maxW = 620;
+          const maxH = 620;
+          const aspect = (customPacmanCoverImg.naturalWidth || 800) / (customPacmanCoverImg.naturalHeight || 800);
+          let drawW = maxW;
+          let drawH = drawW / aspect;
+          if (drawH > maxH) {
+            drawH = maxH;
+            drawW = drawH * aspect;
+          }
+          t.save();
+          t.imageSmoothingEnabled = true;
+          t.imageSmoothingQuality = "high";
+          t.filter = "brightness(0.76) contrast(1.14) saturate(1.15)";
+          t.drawImage(customPacmanCoverImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+          t.filter = "none";
+          t.restore();
+        }
+
+        t.font = '700 68px "Iowan Old Style", Baskerville, Georgia, serif';
+        t.letterSpacing = "2px";
+        t.fillStyle = e.foil || "#ffe047";
+        t.textAlign = "left";
+        t.textBaseline = "alphabetic";
+        t.fillText((e.title || "Pac-Man RL").toUpperCase(), 74, 980);
+
+        t.font = '600 15px Inter, "Helvetica Neue", Arial, sans-serif';
+        t.letterSpacing = "3px";
+        t.fillStyle = e.foil || "#ffe047";
+        t.fillText(e.discipline ? e.discipline.toUpperCase() : "REINFORCEMENT LEARNING", 76, 1024);
+
+        t.fillStyle = e.foil || "#ffe047";
+        t.fillRect(130, H - 12, 16, 12);
+
+        texture.needsUpdate = true;
+        if (typeof __wake === "function") __wake(8);
+      };
+
+      renderPacmanCover();
+      if (typeof customPacmanCoverImg !== "undefined" && customPacmanCoverImg && !customPacmanCoverImg.complete) {
+        customPacmanCoverImg.onload = renderPacmanCover;
+      }
+      return texture;
+    }
+
     // --- Custom Volume 05: Cat-breed-recognition (claude-code) ---
     if (e.id === "claude-code") {
       const renderClaudeCode = () => {
@@ -557,6 +637,29 @@ export function applyCoverPatches(code) {
       t.letterSpacing = "4px";
       t.fillStyle = "#a3e635";
       t.fillText(e.discipline ? e.discipline.toUpperCase() : "FULL-STACK", 78, 1024);
+      return Q(new l.CanvasTexture(o), { anisotropy: 2 });
+    }
+
+    // Custom Volume 7 Foil Layer (Pac-Man RL)
+    if (e.id === "pacman-rl") {
+      t.fillStyle = e.foil || "#ffe047";
+      t.strokeStyle = e.foil || "#ffe047";
+      t.textAlign = "left";
+      t.textBaseline = "alphabetic";
+      t.font = '600 15px Inter, "Helvetica Neue", Arial, sans-serif';
+      t.letterSpacing = "3px";
+      t.fillText("WORKING VOLUMES  /  07", 64, 88);
+      t.lineWidth = 2;
+      t.beginPath();
+      t.moveTo(64, 102);
+      t.lineTo(260, 102);
+      t.stroke();
+      t.font = '700 68px "Iowan Old Style", Baskerville, Georgia, serif';
+      t.letterSpacing = "2px";
+      t.fillText((e.title || "Pac-Man RL").toUpperCase(), 74, 980);
+      t.font = '600 15px Inter, "Helvetica Neue", Arial, sans-serif';
+      t.letterSpacing = "3px";
+      t.fillText(e.discipline ? e.discipline.toUpperCase() : "REINFORCEMENT LEARNING", 76, 1024);
       return Q(new l.CanvasTexture(o), { anisotropy: 2 });
     }
 

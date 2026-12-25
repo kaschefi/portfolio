@@ -41,7 +41,10 @@ const TITLE_TO_ID: Record<string, string> = {
   'framer': 'framer',
   'xcode': 'xcode',
   'joinapp': 'xcode',
-  'join app': 'xcode'
+  'join app': 'xcode',
+  'pacman-rl': 'pacman-rl',
+  'pacman rl': 'pacman-rl',
+  'pacman': 'pacman-rl'
 };
 
 export const BookshelfContainer: React.FC<BookshelfContainerProps> = ({

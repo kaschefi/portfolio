@@ -221,6 +221,28 @@ const VISUAL_IDENTITIES: VisualIdentity[] = [
       light: "#f3f4f6",
       fill: "#6830D1"
     }
+  },
+  {
+    id: "pacman-rl",
+    roman: "VII",
+    motif: "Suspended orbits",
+    motifKey: "orbits",
+    paletteLabel: "Berry magenta · lemon gold · ink",
+    color: "#8f1d5e",
+    foil: "#ffe047",
+    accent: "#ff66b2",
+    palette: {
+      paper: "#4a0f31",
+      paperDeep: "#2e081e",
+      paperPale: "#fff4d1",
+      ink: "#fff7f0",
+      inkSoft: "#f2b8d5",
+      wall: "#4a0f31",
+      shelf: "#331722",
+      shelfDark: "#190910",
+      light: "#ffe79e",
+      fill: "#8f1d5e"
+    }
   }
 ];
 

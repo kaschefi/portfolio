@@ -84,6 +84,24 @@ export function applyPagePatches(code) {
   }
 
   const _volumeDataMap = ${JSON.stringify(volumeDataMap)};
+  function getActiveSpreadCount(bookObj) {
+    const d = bookObj?.data;
+    const vol = d ? (_volumeDataMap[d.id] || d) : null;
+    const chCount = Math.max(vol?.chapters?.length || 0, 4);
+    return chCount + 1;
+  }
+  function getSpreadLabels(e) {
+    const vol = e ? (_volumeDataMap[e.id] || e) : null;
+    const chs = vol?.chapters || [];
+    const chCount = Math.max(chs.length, 4);
+    const labels = ["Title page"];
+    for (let i = 0; i < chCount; i++) {
+      const ch = chs[i];
+      labels.push(ch?.title || ("Chapter " + String(i + 1).padStart(2, "0")));
+    }
+    labels.push("Colophon");
+    return labels;
+  }
   const _bookPagesCache = new Map();
   const _imageCache = new Map();
 
@@ -151,7 +169,10 @@ export function applyPagePatches(code) {
     const r = \`#\${new l.Color(e.color).lerp(new l.Color(2169622), 0.62).getHexString()}\`;
     const i = 512, d = 768;
 
-    const pages = Array.from({ length: 12 }, (a, n) => {
+    const chapterCount = Math.max(vol.chapters?.length || 0, 4);
+    const leafCount = chapterCount + 2;
+    const pageCount = leafCount * 2;
+    const pages = Array.from({ length: pageCount }, (a, n) => {
       const c = document.createElement("canvas");
       c.width = i;
       c.height = d;
@@ -178,8 +199,8 @@ export function applyPagePatches(code) {
       s.globalAlpha = 1;
 
       // 1. LEFT PAGES (Diagrams & Plates) - Completely data-driven from JSON
-      // Left pages are odd indices (n = 1, 3, 5, 7). Each faces a chapter (chIndex = Math.floor((n - 1) / 2)).
-      if (n % 2 === 1 && n <= 7) {
+      // Left pages are odd indices (n = 1, 3, ..., chapterCount * 2 - 1). Each faces a chapter.
+      if (n % 2 === 1 && n < chapterCount * 2) {
         const chIndex = Math.floor((n - 1) / 2);
         const ch = vol.chapters?.[chIndex];
         if (ch && ch.image) {
@@ -207,11 +228,6 @@ export function applyPagePatches(code) {
       }
 
       // 2. RIGHT PAGES (Full Narrative Chapters - Loaded from Unified JSON Content)
-      const ch0 = vol.chapters?.[0];
-      const ch1 = vol.chapters?.[1];
-      const ch2 = vol.chapters?.[2];
-      const ch3 = vol.chapters?.[3];
-
       if (n === 0) {
         s.font = '500 12px Inter, "Helvetica Neue", Arial, sans-serif';
         s.letterSpacing = "2.3px";
@@ -223,16 +239,19 @@ export function applyPagePatches(code) {
         s.globalAlpha = 0.55;
         s.font = '400 18px "Iowan Old Style", Georgia, serif';
         de(s, vol.note || vol.deck || e.note || e.deck, 54, 430, 36, 26, 5);
-      } else if (n === 2) {
-        const title = ch0?.title || "Chapter 01";
-        const sub = ch0?.subtitle || "";
-        const body = ch0?.content || vol.note || "";
+      } else if (n % 2 === 0 && n <= chapterCount * 2) {
+        const chIdx = n / 2 - 1;
+        const ch = vol.chapters?.[chIdx];
+        const chLabel = String(ch?.number || String(chIdx + 1).padStart(2, "0"));
+        const title = ch?.title || \`Chapter \${chLabel}\`;
+        const sub = ch?.subtitle || "";
+        const body = ch?.content || vol.deck || vol.note || "";
         s.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
         s.letterSpacing = "2px";
-        s.fillText("CHAPTER 01", 54, 166);
-        s.font = '400 38px "Iowan Old Style", Georgia, serif';
+        s.fillText(\`CHAPTER \${chLabel}\`, 54, 166);
+        s.font = chIdx === 0 ? '400 38px "Iowan Old Style", Georgia, serif' : '400 36px "Iowan Old Style", Georgia, serif';
         s.letterSpacing = "0px";
-        de(s, title, 52, 236, 18, 44, 3);
+        de(s, title, 52, 236, 18, chIdx === 0 ? 44 : 42, 3);
         s.globalAlpha = 0.6;
         s.font = '500 12px Inter, "Helvetica Neue", Arial, sans-serif';
         s.letterSpacing = "1px";
@@ -240,58 +259,7 @@ export function applyPagePatches(code) {
         s.globalAlpha = 0.48;
         s.font = '400 17px "Iowan Old Style", Georgia, serif';
         de(s, body, 54, 440, 38, 24, 6);
-      } else if (n === 4) {
-        const title = ch1?.title || "Chapter 02";
-        const sub = ch1?.subtitle || "";
-        const body = ch1?.content || vol.deck || "";
-        s.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-        s.letterSpacing = "2px";
-        s.fillText("CHAPTER 02", 54, 166);
-        s.font = '400 36px "Iowan Old Style", Georgia, serif';
-        s.letterSpacing = "0px";
-        de(s, title, 52, 236, 18, 42, 3);
-        s.globalAlpha = 0.6;
-        s.font = '500 12px Inter, "Helvetica Neue", Arial, sans-serif';
-        s.letterSpacing = "1px";
-        de(s, sub, 54, 380, 38, 20, 2);
-        s.globalAlpha = 0.48;
-        s.font = '400 17px "Iowan Old Style", Georgia, serif';
-        de(s, body, 54, 440, 38, 24, 6);
-      } else if (n === 6) {
-        const title = ch2?.title || "Chapter 03";
-        const sub = ch2?.subtitle || "";
-        const body = ch2?.content || vol.note || "";
-        s.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-        s.letterSpacing = "2px";
-        s.fillText("CHAPTER 03", 54, 166);
-        s.font = '400 36px "Iowan Old Style", Georgia, serif';
-        s.letterSpacing = "0px";
-        de(s, title, 52, 236, 18, 42, 3);
-        s.globalAlpha = 0.6;
-        s.font = '500 12px Inter, "Helvetica Neue", Arial, sans-serif';
-        s.letterSpacing = "1px";
-        de(s, sub, 54, 380, 38, 20, 2);
-        s.globalAlpha = 0.48;
-        s.font = '400 17px "Iowan Old Style", Georgia, serif';
-        de(s, body, 54, 440, 38, 24, 6);
-      } else if (n === 8) {
-        const title = ch3?.title || "Chapter 04";
-        const sub = ch3?.subtitle || "";
-        const body = ch3?.content || vol.deck || "";
-        s.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-        s.letterSpacing = "2px";
-        s.fillText("CHAPTER 04", 54, 166);
-        s.font = '400 36px "Iowan Old Style", Georgia, serif';
-        s.letterSpacing = "0px";
-        de(s, title, 52, 236, 18, 42, 3);
-        s.globalAlpha = 0.6;
-        s.font = '500 12px Inter, "Helvetica Neue", Arial, sans-serif';
-        s.letterSpacing = "1px";
-        de(s, sub, 54, 380, 38, 20, 2);
-        s.globalAlpha = 0.48;
-        s.font = '400 17px "Iowan Old Style", Georgia, serif';
-        de(s, body, 54, 440, 38, 24, 6);
-      } else if (n === 10) {
+      } else if (n === (chapterCount + 1) * 2) {
         s.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
         s.letterSpacing = "2px";
         s.fillText("COLOPHON & SPECIFICATIONS", 54, 164);
@@ -338,7 +306,7 @@ export function applyPagePatches(code) {
         return mat;
       });
     } else {
-      for (let pIdx = 0; pIdx < 12; pIdx++) {
+      for (let pIdx = 0; pIdx < realTextures.length; pIdx++) {
         if (realTextures[pIdx] && bookObj.pageMaterials[pIdx]) {
           bookObj.pageMaterials[pIdx].map = realTextures[pIdx];
           bookObj.pageMaterials[pIdx].needsUpdate = !0;
@@ -346,12 +314,13 @@ export function applyPagePatches(code) {
       }
     }
 
-    // Lazily build the 6 flexible page pivot meshes (12 PlaneGeometries) if deferred at boot
+    // Lazily build flexible page pivot meshes based on realTextures.length
     if (bookObj.pagePivots && bookObj.pagePivots.length === 0 && bookObj.pageDims) {
       const { a, c, i, f, g, v, C } = bookObj.pageDims;
       const kt = g - f * 0.42;
-      for (let Z = 0; Z < 6; Z += 1) {
-        const q = 5 - Z;
+      const leafCount = Math.floor(realTextures.length / 2);
+      for (let Z = 0; Z < leafCount; Z += 1) {
+        const q = leafCount - 1 - Z;
         const ot = bookObj.pageMaterials[q * 2];
         const ra = bookObj.pageMaterials[q * 2 + 1];
         const ae = new l.Group();
@@ -418,5 +387,37 @@ export function applyPagePatches(code) {
     return [];
   };\n`;
 
-  return code.slice(0, startIdx) + newPnFunction + code.slice(erStartIdx);
+  let patchedCode = code.slice(0, startIdx) + newPnFunction + code.slice(erStartIdx);
+
+  // Patch spread navigation (Nn, Qe, ze, io) to use dynamic spread count matching chapterCount + 2
+  patchedCode = patchedCode.replace(
+    /function Nn\(e\) \{[\s\S]*?\n  \}/,
+    `function Nn(e) {\n    return typeof getSpreadLabels === "function" ? getSpreadLabels(e) : ["Title page", "Chapter 01", "Chapter 02", "Chapter 03", "Chapter 04", "Colophon"];\n  }`
+  );
+  patchedCode = patchedCode.replace(
+    'const o = u?.data || S[O], t = Nn(o), r = b !== "detail" || !K, a = r || H === 0, n = r || H === Oe - 1;',
+    'const _oe = typeof getActiveSpreadCount === "function" ? getActiveSpreadCount(u || { data: S[O] }) : Oe;\n    const o = u?.data || S[O], t = Nn(o), r = b !== "detail" || !K, a = r || H === 0, n = r || H >= _oe - 1;'
+  );
+  patchedCode = patchedCode.replace(
+    '_r.textContent = K ? `${ge(H + 1)} / ${ge(Oe)}` : "Click book to open"',
+    '_r.textContent = K ? `${ge(H + 1)} / ${ge(_oe)}` : "Click book to open"'
+  );
+  patchedCode = patchedCode.replace(
+    'Ce.textContent = `Page ${H + 1} of ${Oe}: ${t[H]}.`',
+    'Ce.textContent = `Page ${H + 1} of ${_oe}: ${t[H]}.`'
+  );
+  patchedCode = patchedCode.replace(
+    '    const o = A(\n      H + e,\n      0,\n      Oe - 1\n    );',
+    '    const _oe = typeof getActiveSpreadCount === "function" ? getActiveSpreadCount(u) : Oe;\n    const o = A(\n      H + e,\n      0,\n      _oe - 1\n    );'
+  );
+  patchedCode = patchedCode.replace(
+    'const n = o < 0 ? 1 : -1, c = n > 0 ? H < Oe - 1 : H > 0;',
+    'const _oe = typeof getActiveSpreadCount === "function" ? getActiveSpreadCount(u) : Oe;\n        const n = o < 0 ? 1 : -1, c = n > 0 ? H < _oe - 1 : H > 0;'
+  );
+  patchedCode = patchedCode.replace(
+    'if (s < Bt) {',
+    'if (s < e.pagePivots.length - 1) {'
+  );
+
+  return patchedCode;
 }

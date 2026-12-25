@@ -827,6 +827,41 @@ export function applyEnginePatches(rawCode) {
       depth: 0.28,
       chapters: ["Clean Architecture & RBAC", "Hyperlocal GIS & Chat", "PostgreSQL & Cron Dispatch", "Async Geocoding & iCal"],
       seed: 77
+    },
+    {
+      id: "pacman-rl",
+      title: "Pac-Man RL",
+      roman: "VII",
+      discipline: "Reinforcement Learning",
+      note: "Placeholder entry for the Pac-Man Reinforcement Learning project.",
+      deck: "Placeholder description for Pac-Man RL. Full project details, benchmarks, architecture, and chapters will be added shortly.",
+      binding: "Berry magenta cloth · lemon gold foil",
+      format: "152 × 224 mm · Edition TBD",
+      theme: "Pac-Man RL · reinforcement learning",
+      motif: "Suspended orbits",
+      motifKey: "orbits",
+      paletteLabel: "Berry magenta · lemon gold · ink",
+      color: "#8f1d5e",
+      accent: "#ff66b2",
+      foil: "#ffe047",
+      ribbon: "#ffe047",
+      palette: {
+        paper: "#4a0f31",
+        paperDeep: "#2e081e",
+        paperPale: "#fff4d1",
+        ink: "#fff7f0",
+        inkSoft: "#f2b8d5",
+        wall: "#4a0f31",
+        shelf: "#331722",
+        shelfDark: "#190910",
+        light: "#ffe79e",
+        fill: "#8f1d5e"
+      },
+      width: 1.04,
+      height: 1.54,
+      depth: 0.26,
+      chapters: ["Placeholder"],
+      seed: 91
     }
   ]`;
     code = code.slice(0, sStartIdx) + newSBlock + code.slice(sEndIdx + 3);

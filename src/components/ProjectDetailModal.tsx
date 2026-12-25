@@ -301,7 +301,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 }}
               >
                 <span className="spread-tab-num">Continuous</span>
-                <span className="spread-tab-title">All 5 Spreads</span>
+                <span className="spread-tab-title">All {pages.length} Spreads</span>
               </button>
             </div>
           </nav>

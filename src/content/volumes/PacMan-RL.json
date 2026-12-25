@@ -1,0 +1,126 @@
+{
+  "id": "pacman-rl",
+  "title": "Pac-Man RL",
+  "subtitle": "Forking Unity Pac-Man for Parallel Pure-RL Training with PPO",
+  "discipline": "Reinforcement Learning Engineering",
+  "note": "Forked Unity Pac-Man refactored into 17 parallel arenas with multi-scale vision and PPO.",
+  "deck": "An existing open-source Unity Pac-Man game (Im-Rises/PacManUnity) forked and rebuilt for parallel Reinforcement Learning across 17 isolated arenas. This volume documents the fundamental engineering progression: eliminating singletons and delays, evolving reward shaping, designing a pure-RL multi-scale grid sensor, staging a 4-phase ghost curriculum, and training PPO to an 89.4% peak full-game win rate.",
+  "binding": "Berry magenta cloth · lemon gold foil",
+  "format": "152 × 224 mm · Unity ML-Agents Edition",
+  "theme": "Pac-Man RL · RL environment refactor, perception, curriculum & PPO",
+  "projectDetails": {
+    "name": "PacMan-RL",
+    "category": "Reinforcement Learning & Game AI",
+    "timeframe": "2026",
+    "institution": "Personal",
+    "role": "RL & Environment Engineer",
+    "summary": "Forked the existing Im-Rises/PacManUnity game (by Quentin MOREL / @Im-Rises) and refactored it into a zero-delay, strictly isolated 17-arena environment for Unity ML-Agents. Across 13 PPO training runs (pacman_ppo_01 to pacman_ppo_13), evolved reward shaping from flat dot points to progressive clearing incentives, upgraded perception from 28/39 Euclidean floats to a zero-physics 15×15×8 fovea-plus-peripheral CNN sensor, and scaled training through a 4-stage ghost curriculum (0→1→2→4 ghosts) to reach 89.4% peak win rate (62–75% steady) at 3.96M steps.",
+    "problem": "The original PacManUnity codebase used global singletons, 3-life play with multi-second death and intro timers, Destroy()-based pickups, and world-space spawns—making parallel headless RL impossible. Once training started, agents hit Euclidean wall blindness, endgame dot-clearing blind spots, energizer-farming local optima, and an action-redundancy entropy floor.",
+    "solution": "Isolated each maze inside a PacManArea container with local coordinates, object reuse, 50-unit spacing, and 0.0s resets, then paired progressive pellet rewards and a mastery-first 4-phase ghost curriculum with a cached 15×15×8 CNN grid sensor, discrete action masking, and tuned PPO hyperparameters.",
+    "keyMetrics": [
+      {
+        "label": "Peak Win Rate (4 Ghosts)",
+        "value": "89.4%"
+      },
+      {
+        "label": "Peak Mean Reward",
+        "value": "72.01 @ 3.96M"
+      },
+      {
+        "label": "Parallel Arenas",
+        "value": "17 Mazes"
+      },
+      {
+        "label": "PPO Training Runs",
+        "value": "13 Iterations"
+      }
+    ],
+    "techStack": [
+      "Unity 6000.6.6f1",
+      "C#",
+      "Unity ML-Agents 4.1.0",
+      "PyTorch (PPO / SAC)",
+      "ONNX Inference (2.6.1)",
+      "TensorBoard"
+    ],
+    "githubUrl": "https://github.com/kaschefi/PacMan-RL",
+    "architectureDescription": "Seventeen self-contained PacManArea prefabs in OriginalLevel.unity run isolated GameHandler, ScoreHandler, Tilemap, PlayerController, and 4 classic ghost AI instances synchronized in local coordinates with Physics2D.SyncTransforms(). Each PacmanAgent feeds a zero-physics 15×15×8 CHW tensor (match3 CNN) plus a 39-float vector observation into a 2×256 PPO network with discrete action masking, training headless via Builds/PacManUnity.exe --no-graphics and exporting ONNX models for in-Editor inference."
+  },
+  "chapters": [
+    {
+      "number": "01",
+      "title": "Preparing the Forked Game for Parallel RL",
+      "subtitle": "Zero-Delay Resets & Fixing the 3 Deadly Sins of Parallel Prefabs",
+      "content": "The original Im-Rises/PacManUnity game was designed for single-player human play, not high-throughput RL. First, all blocking timers were stripped (3s death wait, 4s intro music, 0.6s ghost-eaten pause, 6s level transition), lives were locked to 1, and pellets switched from Destroy() to SetActive(false) pooling for instant 0.0s resets. Second, scaling to 17 parallel mazes exposed three classic failure modes: global singletons/FindObjectsOfType causing cross-maze state contamination, world-space spawns teleporting agents back to Maze #1 on reset, and tight maze spacing causing raycast/sensor bleed. Every manager was localized via PacManArea.FindAreaRoot(), spawning moved to transform.localPosition with Rigidbody2D sync, and mazes were spaced 50 units apart (leaving an 18-unit buffer outside the 32×38 footprint).",
+      "codeSnippet": "public void ResetArea()\n{\n    if (gameHandler != null)\n    {\n        gameHandler.ResetBoard();\n    }\n    Physics2D.SyncTransforms();\n}",
+      "highlights": [
+        "Removed 3s death, 4s intro, 0.6s ghost-eaten, and 6s level delays and collapsed 3 lives to single-life episodes",
+        "Removed singleton Destroy(this) and FindObjectsOfType calls; localized references under PacManArea.FindAreaRoot()",
+        "Converted spawns to transform.localPosition with Rigidbody2D velocity zeroing and 50-unit maze spacing",
+        "Built MazeAreaGridGenerator and ParallelPrefabTester Editor tools plus batch-mode audio suspension"
+      ],
+      "image": "/pacman-rl/parallel_arenas.webp",
+      "plateTitle": "PARALLEL TRAINING ARENAS",
+      "imageCaption": "4×4 grid of isolated PacManArea mazes training concurrently in a single Unity scene with 50-unit spacing and local-coordinate resets."
+    },
+    {
+      "number": "02",
+      "title": "How the Reward Function Evolved",
+      "subtitle": "From Flat Dot Points and Exploits to Full-Board Mastery",
+      "content": "Reward shaping evolved directly in response to observed policy exploits across runs pacman_ppo_05 to pacman_ppo_13. Early runs used flat +0.10 pellets, +0.50 energizers, +1.50 ghost eats, +15.0 win, -10.0 death, and -0.005 invalid move. Raising ghostEatenReward to +3.50 in pacman_ppo_06 backfired—Pac-Man farmed energizers and looped safely without chasing remaining dots. Two key shifts fixed this: scaling pellet rewards progressively from 1× (+0.10) to 3× (+0.30) so late-game scattered dots stay worth chasing, and rebalancing pacman_ppo_12 so energizers give 0.00 (survival tool, not turn-1 jackpot), ghosts give +1.00, board clear jumps to +25.0, and death softens to -8.0. Disabling TakeActionsBetweenDecisions also stopped a silent 5× step/invalid-move penalty multiplication bug.",
+      "codeSnippet": "private void OnPelletEatenHandler(int points)\n{\n    float scale = 1f;\n    if (_gameHandler != null)\n    {\n        int totalPellets = _gameHandler.TotalPelletCount > 0 ? _gameHandler.TotalPelletCount : 244;\n        float progress = 1f - Mathf.Clamp01((float)_gameHandler.PelletCount / totalPellets);\n        scale = 1f + 2f * progress; // 1x (+0.10) -> 3x (+0.30) for final pellets\n    }\n    AddReward(pelletReward * scale);\n}",
+      "highlights": [
+        "Pellet (×240): flat +0.10 evolved into linear 1×→3× progressive scaling (+0.10 to +0.30; +48.0 total)",
+        "Energizer (×4): +0.50 → 0.00 so agents save power pellets for tactical survival instead of turn-1 farming",
+        "Frightened ghost: +1.50 → +3.50 (caused farming/stalling) → +1.00 for balanced tactical clears",
+        "Terminal outcome: +15.0 win / -10.0 death → +25.0 win / -8.0 death; step -0.0015, invalid move -0.001"
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Observation Layer Design & Rationale",
+      "subtitle": "Why Pure-RL Agents Needed Multi-Scale Fovea + Peripheral Vision",
+      "content": "We deliberately avoided BFS pathfinding or hand-crafted heuristics so the agent would learn strictly from raw perceptual state. Raycasts failed first because pellets on Layer 0 occluded walls and ghosts (fixed by moving pickups to Layer 6). Vector-only observations grew from 28 → 39 floats (adding Pac-Man (x,y), nearest-pellet distance, and all 4 ghost headings), yet plateaued at ~28–36 reward because Euclidean vectors cannot tell a ghost behind a wall from one in the same corridor. Replacing pure vectors with a custom zero-physics 15×15×5 local grid sensor (match3 CNN) jumped reward to ~48.5, but left an endgame blind spot outside ±7 tiles. The final 15×15×8 sensor adds 3 peripheral 3×3-patch channels (±22 tiles = full 45×45 maze coverage), while caching Tilemap walls and pellet cells once at startup.",
+      "codeSnippet": "private void MarkPeripheralCell(Vector3Int centerCell, Vector3Int cell, int channel)\n{\n    int dx = cell.x - centerCell.x;\n    int dy = cell.y - centerCell.y;\n    // Symmetric 3x3 tiling centered on Pac-Man: covers 45x45 tiles\n    int px = Mathf.FloorToInt((dx + 1) / 3f);\n    int py = Mathf.FloorToInt((dy + 1) / 3f);\n    if (px >= -_halfSize && px <= _halfSize && py >= -_halfSize && py <= _halfSize)\n    {\n        SetCell(py + _halfSize, px + _halfSize, channel, 1f);\n    }\n}",
+      "highlights": [
+        "Local fovea (ch 0–4, 1×1 tile/cell, ±7 tiles): walls, pellets, energizers, dangerous ghosts, frightened ghosts",
+        "Peripheral (ch 5–7, 3×3 tiles/cell, ±22 tiles): pellets, energizers, and dangerous ghosts for full-maze awareness",
+        "39-float vector adds position, heading, 4 wall flags, nearest pellet/energizer, ghost states/dirs, and timers",
+        "Fixed FrightenedTimerRemaining returning 1.0 when inactive and separated ghost flags (+1 frightened, -1 dangerous, 0 harmless)"
+      ],
+      "image": "/pacman-rl/observation_sensor.webp",
+      "plateTitle": "MULTI-SCALE GRID SENSOR",
+      "imageCaption": "Live debug overlay showing the 15×15 local fovea (left, 1×1 tiles) and 45×45 peripheral view (right, 3×3 patches): walls, pellets, energizers, ghosts, and frightened states."
+    },
+    {
+      "number": "04",
+      "title": "4-Phase Ghost Curriculum Training",
+      "subtitle": "Scaling Difficulty from 0 Ghosts to the Full Classic Game",
+      "content": "Dropping an untrained agent directly into 4 classic Pac-Man ghosts (Blinky, Pinky, Inky, Clyde) yields sparse terminal feedback and rapid deaths. We staged ML-Agents environment parameter num_ghosts across four sequential lessons: 0 ghosts (full-board clearing), 1 ghost (evasion & energizer timing), 2 ghosts (pincer avoidance), and 4 ghosts (full game). In pacman_ppo_06, graduating Lesson 1 at threshold 12.0 meant Pac-Man never experienced a single board clear before ghosts spawned—fixing this required mastery-first thresholds (65.0 / 55.0 / 50.0) and doubling noGhostsMaxStep (4000→8000) while setting MaxStep = 0 whenever ghosts are active. Critical lifecycle bugs were also fixed: ResetBoard() no longer re-enables ghosts after curriculum filtering, and the 240th pellet now calls SetActive(false) before DecrementPacGumNumber().",
+      "codeSnippet": "int activeGhosts = 4;\nif (enableCurriculum && _pacManArea != null)\n{\n    float ghostParam = Academy.Instance.EnvironmentParameters.GetWithDefault(\"num_ghosts\", 4.0f);\n    activeGhosts = Mathf.RoundToInt(ghostParam);\n    _pacManArea.SetActiveGhostCount(activeGhosts);\n}\nMaxStep = activeGhosts <= 0 ? noGhostsMaxStep : 0;",
+      "highlights": [
+        "Lesson1_NoGhosts (num_ghosts=0, threshold 65.0, min 100 eps): master clearing all 240 pellets first",
+        "Lesson2_OneGhost (num_ghosts=1, threshold 55.0, min 150 eps): learn evasion and energizer timing",
+        "Lesson3_TwoGhosts (num_ghosts=2, threshold 50.0, min 200 eps): handle multi-ghost pincer avoidance",
+        "Lesson4_FullGame (num_ghosts=4): full classic Pac-Man with Blinky, Pinky, Inky, and Clyde"
+      ]
+    },
+    {
+      "number": "05",
+      "title": "PPO Configuration & Final Results",
+      "subtitle": "Action Masking, Hyperparameters, and pacman_ppo_13 Progression",
+      "content": "The final run (pacman_ppo_13) trained headless on Builds/PacManUnity.exe --no-graphics with 17 parallel mazes using Unity ML-Agents PPO: match3 CNN encoder (preserving 1-tile corridor precision), 2×256 MLP layers, normalize: true, LSTM memory removed, batch_size 1024, buffer_size 10240, learning_rate 0.0003 (linear), epsilon 0.2, lambd 0.95, gamma 0.995, time_horizon 512, and beta 0.005 over 5M max_steps. Implementing WriteDiscreteActionMask to block walls and the redundant No-Op action eliminated an entropy floor stuck at ~0.688 ≈ ln(2), while aligning speed = 10 with fixedDeltaTime = 0.02 and DecisionPeriod = 5 gave exact 1-tile decisions. Fixing BranchSizes from 4 to 5 unlocked left turns. Full-game (4-ghost) win rate climbed from 0% (prior runs) to 89.4% peak (62–75% steady).",
+      "codeSnippet": "if (canUp || canRight || canDown || canLeft)\n{\n    actionMask.SetActionEnabled(0, 0, false); // mask redundant No-Op\n    if (!canUp) actionMask.SetActionEnabled(0, 1, false);\n    if (!canRight) actionMask.SetActionEnabled(0, 2, false);\n    if (!canDown) actionMask.SetActionEnabled(0, 3, false);\n    if (!canLeft) actionMask.SetActionEnabled(0, 4, false);\n}",
+      "highlights": [
+        "1.14M steps: 53.60 mean reward, 39.5% win rate, 0.104 policy entropy",
+        "1.70M → 2.72M steps: 58.52 (47.6% win) → 63.68 (66.7% win, 0.077 entropy)",
+        "3.78M–3.94M steady: ~61–66 mean reward, ~62–75% win rate, ~0.032 entropy",
+        "3.96M peak: 72.01 mean reward, 89.4% full-game win rate, 0.030 entropy (vs. ~74–76 typical-win ceiling)"
+      ],
+      "video": "/pacman-rl/pacmanRLwins.mp4",
+      "image": "/pacman-rl/pacmanRLwins_poster.webp",
+      "plateTitle": "FULL 4-GHOST WIN REPLAY",
+      "imageCaption": "Trained PPO agent (pacman_ppo_13) clearing the full 4-ghost classic Pac-Man maze using pure-RL multi-scale vision and action masking."
+    }
+  ]
+}

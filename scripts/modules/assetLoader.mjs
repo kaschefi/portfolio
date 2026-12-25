@@ -11,6 +11,7 @@ export function getAssetDataUris() {
     claudeCodeDataUri: '/cat-breed-recognition/claude_code.webp',
     cursorCoverDataUri: '/semantic-etl-pipeline/cursor_cover.webp',
     roboflowCoverDataUri: '/roboflow/roboflow_cover.webp',
+    pacmanCoverDataUri: '/pacman-rl/pacman_cover.webp',
   };
 }
 
@@ -51,6 +52,9 @@ export function injectAssetDeclarations(code, assets) {
   if (assets.roboflowCoverDataUri) {
     lines.push(`const customRoboflowCoverImg = createAsyncImg("${assets.roboflowCoverDataUri}");`);
   }
+  if (assets.pacmanCoverDataUri) {
+    lines.push(`const customPacmanCoverImg = createAsyncImg("${assets.pacmanCoverDataUri}");`);
+  }
 
   // Interior page plate images stay lazy until hydrateBookPages() runs
   if (assets.benchDataUri) {
@@ -62,7 +66,7 @@ export function injectAssetDeclarations(code, assets) {
 
   lines.push(
     'const ensureLazyImage = (img, onReady) => { if (!img) return; if (img.naturalWidth > 0) return; if (!img.src && img.datasetSrc) { img.src = img.datasetSrc; } if (onReady) { const fire = () => { if (img.naturalWidth > 0) onReady(); }; img.decode ? img.decode().then(fire).catch(() => { img.onload = fire; }) : (img.onload = fire); } };',
-    'const coverImagesReadyPromise = typeof Promise !== "undefined" ? Promise.allSettled([customMokaIcon, customJoinAppImg, customFigmaImg, customClaudeCodeImg, customCursorCoverImg, customRoboflowCoverImg].filter(Boolean).map((img) => img.decode ? img.decode().catch(() => {}) : new Promise((res) => { if (img.complete) res(); else { img.onload = res; img.onerror = res; } }))) : Promise.resolve();',
+    'const coverImagesReadyPromise = typeof Promise !== "undefined" ? Promise.allSettled([customMokaIcon, customJoinAppImg, customFigmaImg, customClaudeCodeImg, customCursorCoverImg, customRoboflowCoverImg, customPacmanCoverImg].filter(Boolean).map((img) => img.decode ? img.decode().catch(() => {}) : new Promise((res) => { if (img.complete) res(); else { img.onload = res; img.onerror = res; } }))) : Promise.resolve();',
     '/* __ASSET_INJECT_END__ */'
   );
 
