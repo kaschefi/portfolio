@@ -1,119 +1,135 @@
 {
   "id": "codex",
   "title": "MOKA",
-  "subtitle": "Two-Tier Autonomous Robotics Assistant & Scalable Tool-Routing Ecosystem",
-  "discipline": "Autonomous Robotics & Agentic Systems",
-  "note": "Two-tier cognitive hierarchy: sub-6ms FastEmbed reflexes, 95.8% LAYA decision cross-encoder, and stateful LangGraph brain.",
-  "deck": "A local-first multimodal robotic companion and scientific tool-routing benchmark ecosystem for large tool registries (N = 20–100). Features sub-6ms FastEmbed semantic reflexes for physical kinematics and hardware safety, a filtered Layer 2 decision layer combining FAISS candidate pruning with the zero-token LAYA cross-encoder (95.8% accuracy), stateful LangGraph execution with dual-layer PostgreSQL memory (PostgresSaver + Mem0 pgvector), and foundational DINOv3 vision with Bidirectional A* navigation.",
+  "subtitle": "Two-Tier Tool Routing, Dynamic MCP & Embodied Cozmo Control",
+  "discipline": "Embodied AI Systems",
+  "note": "Dual-layer embodied AI assistant combining FastEmbed reflexes, LangGraph routing, and an Anki Cozmo robot companion.",
+  "deck": "MoKa pairs a FastAPI and LangGraph cognitive backend with a physical or simulated Anki Cozmo robot and a React 19 control console. FastEmbed semantic reflexes handle urgent commands in milliseconds, while FAISS Top-K tool RAG, LAYA typed classification, dynamic MCP ingestion, and dual PostgreSQL memory scale agent routing to 100 tools.",
   "binding": "Ultramarine cloth · copper foil",
   "format": "148 × 216 mm · Anki Cozmo & Benchmark Edition",
-  "theme": "MoKa · two-tier intelligence pipeline & scalable tool routing",
+  "theme": "MoKa · embodied AI & scalable tool routing",
   "projectDetails": {
-    "name": "MoKa AI Assistant & Tool-Routing Benchmark Ecosystem",
-    "category": "Autonomous Robotics & Agentic Systems",
-    "timeframe": "2026 – 2027",
-    "institution": "FH Campus Wien · Autonomous AI Systems",
-    "role": "Lead AI Architect & Robotics Systems Engineer (Author)",
-    "summary": "A hybrid embodied AI companion and empirical research evaluation suite. Designed for dual deployment on physical Anki Cozmo hardware and 100% hardware-free in simulation, MoKa implements a two-tier cognitive routing pipeline: Layer 1 sub-6ms FastEmbed semantic reflexes for real-time motor kinematics and safety halts, paired with a Layer 2 filtered cognitive decision layer combining FAISS Top-k Tool RAG with the 135M parameter LAYA cross-encoder (95.8% accuracy, 0 generative output tokens) or local Ollama LLMs (qwen2.5:3b). Backed by dual-layer PostgreSQL persistence (PostgresSaver connection pooling + Mem0 pgvector memory reconciliation), Silero VAD / Kokoro-ONNX neural speech, and DINOv3 vision with sub-35ms Bidirectional A* path planning.",
-    "problem": "Conventional embodied LLM assistants suffer from 1.5s+ reasoning latency, prompt pre-fill explosion (O(N) token bloat) as tool catalogs scale (20 to 100+ tools), softmax attention dilution / hallucination on semantically adjacent tools, lack of decoupled hardware safety halts, and cloud telemetry dependencies for physical robot interactions.",
-    "solution": "Architected a decoupled two-tier routing and control hierarchy: Tier 1 sub-6ms FastEmbed semantic reflexes for instant motor kinematics and system commands; Tier 2 bounded O(k) FAISS candidate pruning feeding the lightweight 135M parameter LAYA cross-encoder (eliminating output tokens) or local Ollama; persistent dual-tier PostgreSQL memory (PostgresSaver checkpoints + Mem0 pgvector biographical profile with few-shot reconciliation); DINOv3 foundational vision with SVD PCA heatmaps; and hardware ReflexSafetyGuard with sub-35ms Bidirectional A* planning.",
+    "name": "MoKa AI Assistant",
+    "category": "Embodied AI Assistant & Benchmark Suite",
+    "timeframe": "2026–2027",
+    "institution": "Personal Project & Bachelor's Thesis",
+    "role": "Creator & Lead Engineer",
+    "summary": "MoKa unifies a local-first digital assistant, a physical Anki Cozmo robot companion, and a 6-variant tool-routing benchmark built for a bachelor's thesis. Across Phase 3 evaluations on 20 to 100 tools, combining Layer 1 FastEmbed reflexes with FAISS Top-K retrieval and the LAYA typed decision model reached 96.8% accuracy (6.5 ms P50) at 20 tools and 88.8% accuracy with zero LLM tokens at 100 tools—versus 84.8% and 5,110.8 avg tokens/query for the monolithic LLM baseline.",
+    "problem": "Monolithic all-tools LLM prompts suffer from attention dilution, multi-second pre-fill latency, and heavy token consumption as tool registries grow from 20 to 100 tools—making them unsafe for physical robot control.",
+    "solution": "A two-tier pipeline routes latency-critical actions through FastEmbed semantic reflexes and sends remaining queries to a LangGraph StateGraph backed by FAISS Top-K tool RAG, LAYA typed classification, dynamic MCP discovery, and human-in-the-loop mutation gates.",
     "keyMetrics": [
       {
-        "label": "Reflex Latency",
-        "value": "5.5ms P50 (sub-6ms)"
+        "label": "20-Tool Accuracy",
+        "value": "96.8% (2-L LAYA Top-K)"
       },
       {
-        "label": "Routing Accuracy",
-        "value": "95.8% (vs 87.5% baseline)"
+        "label": "100-Tool Tokens",
+        "value": "0 (vs. 5,111/query)"
       },
       {
-        "label": "Token Savings",
-        "value": "0 Output Tokens (100% elimination)"
+        "label": "100-Tool Accuracy",
+        "value": "88.8% (269/303)"
       },
       {
-        "label": "Motion Planning",
-        "value": "<35ms Bidirectional A* (10mm grid)"
+        "label": "20-Tool P50 Latency",
+        "value": "6.5 ms (reflex path)"
       }
     ],
     "techStack": [
-      "Python",
-      "FastAPI",
-      "LangGraph",
-      "LAYA (135M Cross-Encoder)",
+      "Python 3.11+",
+      "FastAPI 0.135.1",
+      "LangGraph 1.1.10",
+      "LangChain 1.2.17",
+      "FAISS CPU 1.13.2",
+      "FastEmbed",
+      "LAYA",
       "Ollama (qwen2.5:3b)",
-      "FastEmbed (bge-small-en-v1.5)",
-      "FAISS",
-      "PostgreSQL (pgvector & PostgresSaver)",
-      "Mem0",
-      "PyCozmo",
-      "DINOv3 (ViT-Small 384-D)",
-      "OpenCV",
-      "Kokoro-ONNX",
-      "faster-whisper & Silero VAD",
-      "React 19 & TypeScript",
-      "Tailwind CSS v4 & Three.js"
+      "Azure OpenAI",
+      "MCP 1.27.1",
+      "Mem0 & pgvector",
+      "PostgreSQL / SQLite",
+      "PyCozmo 0.8.0",
+      "OpenCV 4.13",
+      "PyTorch 2.12",
+      "faster-whisper 1.2.1",
+      "kokoro-onnx 0.5.0",
+      "React 19.2.7",
+      "TypeScript 6.0",
+      "Three.js 0.185",
+      "Vite 8.1",
+      "Tailwind CSS 4.3"
     ],
     "githubUrl": "https://github.com/kaschefi/cozmo_ai_assistant",
-    "liveUrl": "https://github.com/kaschefi/cozmo_ai_assistant",
-    "architectureDescription": "Two-Tier Fallback Hierarchy: Layer 1 Semantic Router (FastEmbed bge-small-en-v1.5) directly executes PyCozmo motor actions & system utilities in 5.5ms (0 tokens); Layer 2 routes complex multi-step reasoning through FAISS Top-k (k=3) candidate pruning into the 135M LAYA typed decision cross-encoder (95.8% accuracy, 0 output tokens) or local Ollama qwen2.5:3b. Stateful execution is orchestrated by LangGraph with dual-layer PostgreSQL memory (PostgresSaver connection pooling + Mem0 pgvector long-term profile), Kokoro-ONNX voice synthesis, and DINOv3 vision with Bidirectional A* motion planning."
+    "architectureDescription": "User input from voice (Silero VAD, faster-whisper), web chat, or terminal enters the unified brain, which first checks Layer 1 FastEmbed reflexes for instant robot and system commands. Unmatched queries flow into the Layer 2 LangGraph StateGraph (memory retrieval, FAISS tool RAG, LAYA or LLM route classification, optional MCP discovery and HITL confirmation, worker execution or chat, rolling summarization, and async Mem0 extraction), streamed over SSE and WebSockets to a React 19 + Three.js SPA."
   },
   "chapters": [
     {
       "number": "01",
-      "title": "The Two-Tier Reflex Hierarchy",
-      "subtitle": "Sub-6ms Semantic Reflexes & Hardware Safety Interceptor",
-      "content": "Physical robotic assistants cannot afford the 1,500ms+ latency of standard LLM reasoning loops for motor safety. MoKa implements a Layer 1 FastEmbed semantic router (BAAI/bge-small-en-v1.5) executing in 5.5ms (median P50), intercepting physical kinematics, emergency halts, and system utilities with 0 LLM tokens and 100% accuracy on physical commands. Completely decoupled from host AI lag, the ReflexSafetyGuard intercepts PyCozmo motor methods, monitoring 4 infrared cliff sensors, desk pick-up, upward pitch bumps (>20° / 0.35 rad), deceleration shocks (<-2200 mm/s²), and camera visual motion stasis to halt motors in <10ms and trigger autonomous evasive maneuvers before table falls or motor stalls occur.",
-      "codeSnippet": "# Layer 1 Sub-6ms Reflex Interceptor & PyCozmo Safety Guard\nclass ReflexSafetyGuard:\n    def __init__(self, cli: pycozmo.Client):\n        self.cli = cli\n        self.safety_tripped = threading.Event()\n        self.PITCH_BUMP_THRESHOLD = 0.35  # ~20° tilt upward\n        self.ACCEL_SHOCK_DELTA_THRESHOLD = -2200.0  # mm/s² deceleration\n        self.cli.add_handler(pycozmo.event.EvtCliffDetectedChange, self._on_cliff)\n        self.cli.add_handler(pycozmo.event.EvtRobotPickedUpChange, self._on_pickup)\n        self._patch_client_motor_methods()\n\n    def guarded_drive_wheels(self, lwheel_speed=0.0, rwheel_speed=0.0):\n        if self.safety_tripped.is_set() or self.is_evasive_active:\n            return  # Instant hardware lock-out (<10ms)\n        self._orig_drive_wheels(lwheel_speed, rwheel_speed)",
+      "title": "Two-Tier Cognitive Routing",
+      "subtitle": "FastEmbed Reflexes Meet LangGraph & LAYA",
+      "content": "Instead of passing every tool definition into a single autoregressive prompt, MoKa splits decision-making into a fast embedding reflex layer and a stateful Layer 2 LangGraph pipeline. Unmatched queries retrieve only the top candidate schemas from an in-memory FAISS index (BAAI/bge-small-en-v1.5) before a singleton LAYA typed decision model (convaiinnovations/laya-typed-decisions) classifies the winning route in a single forward pass with zero output tokens. Both local Ollama models (qwen2.5:3b, qwen3.5:4b) and Azure OpenAI deployments are supported behind a shared factory.",
+      "codeSnippet": "builder.add_edge(START, \"memory_retrieval_node\")\nbuilder.add_edge(\"memory_retrieval_node\", \"tool_retrieval_node\")\nbuilder.add_conditional_edges(\n    \"tool_retrieval_node\",\n    decide_after_tool_retrieval,\n    {\n        \"document_retrieval_node\": \"document_retrieval_node\",\n        \"route_query\": \"route_query\",\n        \"execute_tool_node\": \"execute_tool_node\",\n        \"chat_node\": \"chat_node\",\n    },\n)\nbuilder.add_edge(\"execute_tool_node\", \"summarize_conversation_node\")\nbuilder.add_edge(\"chat_node\", \"summarize_conversation_node\")\nbuilder.add_edge(\"summarize_conversation_node\", \"memory_extraction_node\")",
       "highlights": [
-        "5.5ms median reflex path (over 200x faster than LLM)",
-        "100% accuracy on physical robot movement commands",
-        "<10ms hardware cliff cut & event-driven motor interception",
-        "Sliding-window accelerometer shock & OpenCV visual stasis detection"
-      ],
-      "image": "/moka/router_benchmark.webp",
-      "plateTitle": "LANGSMITH ROUTER BENCHMARK",
-      "imageCaption": "57-case benchmark evaluation: Monolithic LLM baseline (A) vs MoKa Two-Layer Router (B). 95.8% LAYA routing accuracy, 0 output tokens, and 5.5ms P50 latency."
+        "Layer 1 semantic reflexes bypass LLM inference for physical kinematics and system utilities, reaching 6.5 ms P50 latency at 20 tools.",
+        "In-memory FAISS Top-K retrieval keeps Layer 2 prompt context constant instead of scaling linearly with registry size.",
+        "Singleton LAYA cross-encoder classifies candidate tools via typed decisions with zero generative output tokens.",
+        "Unified Brain orchestrates Layer 1, Layer 2, and SSE cognitive telemetry streaming across CLI, voice, and web clients."
+      ]
     },
     {
       "number": "02",
-      "title": "Scalable Tool Routing & LangGraph",
-      "subtitle": "FAISS Top-k Pruning & Zero-Token LAYA Cross-Encoder",
-      "content": "In conventional LLM architectures, passing 15 to 100+ tool schemas into a monolithic prompt degrades classification accuracy, bloats prompt pre-fill latency to 2,000–8,000ms, and causes softmax attention dilution (dropping monolithic LAYA to 60.4%). MoKa solves this via a Two-Layer Top-K architecture: an in-memory FAISS vector index with BAAI/bge-small-en-v1.5 pre-filters the catalog to top-k (k=3) candidates, reducing input complexity to O(k) constant space. The pruned choices are evaluated by the 135M parameter LAYA cross-encoder (convaiinnovations/laya-typed-decisions), achieving 95.8% Top-1 accuracy with 0 generative output tokens—matching local Ollama qwen2.5:3b while slashing mean latency from 1,455.6ms to 205.3ms.",
-      "codeSnippet": "# Layer 2 Bounded O(k) Tool RAG & LAYA Typed Decision Cross-Encoder\ndef route_query(state: AgentState):\n    active_tools = state.get(\"active_tools\", []) # Pre-filtered to Top-3 by FAISS\n    if not active_tools or is_conversational_query(state[\"messages\"][-1].content):\n        return {\"next_route\": \"none\"}\n        \n    criteria = {t[\"name\"]: t[\"description\"] for t in active_tools}\n    criteria[\"none\"] = \"Core conversational channel for casual chat and personal facts.\"\n    \n    questions = {\"tool_selection\": {\n        \"type\": \"choice\",\n        \"instructions\": \"Select the appropriate tool or 'none' for conversational chat.\",\n        \"criteria\": criteria\n    }}\n    \n    laya_agent = get_laya_agent(\"convaiinnovations/laya-typed-decisions\")\n    decision = laya_agent.predict(state[\"messages\"][-1].content, questions)\n    return {\"next_route\": decision[\"answers\"][\"tool_selection\"][\"choice\"]}",
+      "title": "100-Tool Scaling Benchmark",
+      "subtitle": "Empirical Trade-offs Across Six Router Architectures",
+      "content": "To evaluate routing structures for the bachelor's thesis, the repository includes an automated benchmark harness comparing 6 router variants across 20, 30, 50, and 100 tools (63 to 303 queries per scale) in three iteration phases. Without Top-K filtering, single-layer LAYA collapsed from 42.9% accuracy at 20 tools to 32.3% at 100 tools due to softmax dilution inside dense synonym clusters (e.g., lighting commands). Adding Layer 1 reflexes and FAISS Top-K filtering stabilized accuracy while slashing token usage and latency.",
       "highlights": [
-        "95.8% routing accuracy (matching 3B LLM, +8.3% over monolithic baseline)",
-        "0 generative output tokens via 135M LAYA cross-encoder",
-        "O(k) constant context complexity scaling across 20 to 100 tools",
-        "Mean latency slashed from 1,455.6ms to 205.3ms (P50: 5.5ms)"
+        "Phase 3 (20 tools, 63 queries): 2-L LAYA Top-K achieved 96.8% accuracy (61/63) at 6.5 ms P50 vs. 85.7% and 1,022.1 ms for Baseline LLM.",
+        "Phase 3 (100 tools, 303 queries): 2-L LAYA Top-K reached 88.8% (269/303, 582.0 ms mean, 0 tokens) and got 24/24 physical commands right.",
+        "Phase 3 (100 tools): 2-L LLM achieved 91.7% accuracy (278/303) using 116,844 total tokens (385.6/query)—92.5% fewer than Baseline LLM's 1,548,569 tokens (5,110.8/query).",
+        "Phase 2 error analysis isolated logit collapse on intra-domain synonyms, negation blindness in bidirectional attention, and cross-domain Tier 1 reflex collisions."
+      ],
+      "image": "/moka/router_benchmark.png",
+      "plateTitle": "LANGSMITH ROUTER BENCHMARK",
+      "imageCaption": "Router benchmark comparison: Monolithic LLM baseline vs. MoKa two-layer routing with FastEmbed reflexes and FAISS Top-K + LAYA classification."
+    },
+    {
+      "number": "03",
+      "title": "Dynamic MCP, HITL & Multi-Turn Handoff",
+      "subtitle": "Runtime Extensibility with Safe Execution Gates",
+      "content": "External capabilities connect at runtime through Model Context Protocol (MCP) servers cataloged in mcp_catalog.json and managed by mcp_manager.py. Dormant packs appear as searchable stubs in FAISS; approving activation spawns the MCP server with a minimal allowlisted environment, indexes its discovered tools live without restarting FastAPI, and gates mutating calls behind an explicit human-in-the-loop interrupt. For elliptical follow-ups (e.g., 'next monday'), sticky subagent handoffs preserve pending_agent on the graph checkpointer with explicit ask_user and SubagentTurn contracts.",
+      "codeSnippet": "def register_tool_schema(\n    self,\n    name: str,\n    description: str,\n    source_type: ToolSourceType = \"native\",\n    server_pack_id: Optional[str] = None,\n    input_schema: Optional[Dict[str, Any]] = None,\n    is_mutating: bool = False,\n):\n    with self._lock:\n        doc = Document(\n            page_content=description,\n            metadata={\"tool_name\": name, \"source_type\": source_type, \"is_mutating\": is_mutating},\n        )\n        self._tools_source.append(doc)",
+      "highlights": [
+        "Dynamic MCP ingestion indexes discovered tool schemas into the live FAISS vector store under a re-entrant thread lock with zero downtime.",
+        "Mutating tools trigger LangGraph HITL pause/resume events over SSE, awaiting explicit approval in the web UI before execution.",
+        "Sticky multi-turn handoffs keep calendar and to-do subagents active using bounded 6-message history slicing and structured SubagentTurn/ask_user signals.",
+        "Workspace path validation and minimal allowlisted stdio subprocess environments enforce strict security boundaries for tool execution."
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Embodied Autonomy, Safety & Vision",
+      "subtitle": "Hardware Reflex Guards, A* Planning & Visual SLAM",
+      "content": "Physical control runs through PyCozmo with a decoupled ReflexSafetyGuard that monkey-patches motor methods to enforce anti-fall cliff protection, pickup lockouts, IMU pitch tilt checks, accelerometer collision shocks, and camera visual-stall detection. For autonomous docking, a Bidirectional A* planner searches simultaneously from robot pose and charger pre-dock offset with a strict 50 mm obstacle safety clearance and line-of-sight string-pulling, handing off to visual servoing onto the charger marker. Vision anchors store 384-D DINO embeddings for landmark SLAM and object teaching.",
+      "codeSnippet": "DEFAULT_BLOCK_SIZE_MM = 44.0\nDEFAULT_BLOCK_RADIUS_MM = 25.0\nDEFAULT_SAFETY_CLEARANCE_MM = 50.0\nDEFAULT_ROBOT_RADIUS_MM = 35.0\nDEFAULT_GRID_RESOLUTION_MM = 15.0\nDEFAULT_DOCK_APPROACH_OFFSET_MM = 120.0\n\nclass BidirectionalAStarPlanner:\n    def __init__(\n        self,\n        grid_resolution_mm: float = DEFAULT_GRID_RESOLUTION_MM,\n        safety_clearance_mm: float = DEFAULT_SAFETY_CLEARANCE_MM,\n        robot_radius_mm: float = DEFAULT_ROBOT_RADIUS_MM,\n    ): ...",
+      "highlights": [
+        "ReflexSafetyGuard intercepts drive_wheels, drive_straight, turn_in_place, and stop_all_motors to execute non-blocking evasive maneuvers on cliff or stall trips.",
+        "Bidirectional A* operates on a 15 mm grid with 50 mm obstacle inflation, soft-potential corridor margins, and path decimation into smooth waypoints.",
+        "384-D visual feature vectors power DINO heatmaps, anchor stores, and landmark SLAM with shape guards before dot-product matching.",
+        "Local voice pipeline pairs Silero VAD and faster-whisper STT with zero-disk Kokoro-ONNX neural TTS and 128×64 OLED face graphics."
       ],
       "image": "/moka/cozmo_hardware_sketch.webp",
       "plateTitle": "PHYSICAL ROBOTIC CHASSIS",
       "imageCaption": "Mechanical dimension schematics and sensor topology of the Anki Cozmo embodied chassis: drop IR array, 3-axis IMU pitch tilt monitor, and 33Hz packet safety interceptors."
     },
     {
-      "number": "03",
-      "title": "Dual-Tier Memory & Multimodal Voice",
-      "subtitle": "Pooled PostgresSaver Checkpoints & Mem0 pgvector Reconciliation",
-      "content": "MoKa maintains contextual continuity without cloud lock-in through a dual memory substrate. Short-term dialogue threads are preserved via LangGraph PostgresSaver backed by an auto-reconnecting psycopg3 connection pool that effortlessly survives serverless scale-to-zero idle disconnects on Neon. When sessions exceed 6 turns, older messages are summarized and pruned via RemoveMessage, bounding context bloat. Long-term biographical facts are managed by Mem0 backed by PostgreSQL pgvector (collection moka_user_memories, 384-D FastEmbed vectors), featuring an Intelligent Memory Reconciliation engine that runs few-shot dialogue evaluation to execute in-place UPDATEs, explicit DELETEs (forgetting negated facts), and ADDs, synchronized two-way with user_profile.md. Multimodal voice pairs Silero VAD (250ms silence threshold) with faster-whisper and Kokoro-ONNX 24kHz neural synthesis, executing conversational barge-in with sub-50ms audio queue flushing.",
-      "codeSnippet": "# Dual-Layer Persistence: Resilient Checkpointer & Mem0 pgvector\npool = ConnectionPool(\n    conninfo=os.getenv(\"DATABASE_URL\"),\n    min_size=1, max_size=10,\n    check=ConnectionPool.check_connection, max_idle=300\n)\ncheckpointer = PostgresSaver(pool) # Neon serverless scale-to-zero resilient\n\n# Intelligent Few-Shot Biographical Memory Reconciliation\ndef _reconcile_dialogue(self, dialogue_text: str, user_id: str = \"cozmo_owner\"):\n    existing_records = self.get_all_memories_with_details(user_id=user_id)\n    # LLM reconciliation pass evaluates dialogue against existing traits\n    reconciliation = self.llm.invoke(format_reconcile_prompt(existing_records, dialogue_text))\n    for op in reconciliation[\"operations\"]:\n        if op[\"action\"] == \"UPDATE\": self.client.update(memory_id=op[\"id\"], data=op[\"new_fact\"])\n        elif op[\"action\"] == \"DELETE\": self.client.delete(memory_id=op[\"id\"])\n        elif op[\"action\"] == \"ADD\": self.client.add(messages=op[\"fact\"], user_id=user_id)",
+      "number": "05",
+      "title": "Dual Memory & Web Control Console",
+      "subtitle": "PostgreSQL Persistence & React 19 + Three.js UI",
+      "content": "Short-term session state persists via LangGraph's PostgresSaver backed by a resilient psycopg_pool connection pool (with in-memory fallback when offline), paired with rolling summarization once conversations exceed 6 messages. Long-term biographical memory uses Mem0 over pgvector with FastEmbed ONNX vectors, few-shot contradiction reconciliation (ADD/UPDATE/DELETE), and two-way sync to backend/data/user_profile.md. On the frontend, a feature-sliced React 19 + TypeScript strict SPA lazy-loads four routes with WebGL shader backdrops and explicit Three.js GPU resource disposal.",
       "highlights": [
-        "Resilient Neon PostgreSQL connection pool surviving serverless idle disconnections",
-        "Mem0 pgvector persistent profile with intelligent UPDATE/DELETE/ADD reconciliation",
-        "Rolling summarizer pruning active history beyond 6 messages via RemoveMessage",
-        "Silero VAD + faster-whisper + Kokoro-ONNX TTS with <50ms conversational barge-in"
-      ]
-    },
-    {
-      "number": "04",
-      "title": "Cyber-Physical Perception & Path Planning",
-      "subtitle": "Foundational DINOv3 Vision & Sub-35ms Bidirectional A*",
-      "content": "Embodied desktop robotics requires spatial awareness and robust navigation under real-world track slip and lighting variations. MoKa integrates a foundational DINOv3 Vision Transformer backbone extracting 384-dimensional dense patch embeddings at >=15 FPS. A TemporalDebouncer verifies visual landmarks across 3 consecutive frames (cosine similarity > 0.75) to anchor features in Landmark SLAM, compensating for odometry drift. Motion planning runs over a 10mm discretized 2D occupancy grid using a Bidirectional A* search algorithm: expanding frontiers simultaneously from Cozmo's start pose and the charger pre-dock approach point, reducing state-space complexity to O(b^(d/2)) and converging in <35ms with a strict 50mm obstacle buffer. The system seamlessly degrades to simulated autonomy (--dry-run and --source webcam) when physical hardware is detached.",
-      "codeSnippet": "# Sub-35ms Bidirectional A* Motion Planning with 50mm Safety Clearance\ndef plan_bidirectional_astar(start: Tuple[float, float], goal: Tuple[float, float],\n                             obstacles: List[BlockObstacle]) -> PathPlanningResult:\n    # Inflate blocks with 50mm safety buffer + robot track radius (35mm)\n    grid = OccupancyGrid(resolution_mm=10.0, clearance_mm=50.0 + 35.0)\n    grid.rasterize_obstacles(obstacles)\n    \n    # Simultaneous forward & backward search -> O(b^(d/2)) convergence (<35ms)\n    forward_frontier, backward_frontier = PriorityQueue(), PriorityQueue()\n    intersect_node = search_frontiers(forward_frontier, backward_frontier, grid)\n    \n    smooth_waypoints = decimate_string_pulling(reconstruct_path(intersect_node))\n    return PathPlanningResult(success=True, waypoints=smooth_waypoints)",
-      "highlights": [
-        "DINOv3 ViT dense 384-D patch embeddings at >=15 FPS with SVD PCA heatmaps",
-        "TemporalDebouncer (3-frame verification) & Landmark SLAM drift compensation",
-        "Sub-35ms Bidirectional A* path planning over 10mm grid with 50mm safety clearance",
-        "100% hardware-free execution via simulation dry-run & webcam fallback"
+        "Rolling summarization condenses older turns and prunes checkpoint history with RemoveMessage to keep local LLM context compact.",
+        "Mem0 long-term memory reconciles contradictory facts in-place on a non-blocking background thread and exports human-editable Markdown.",
+        "Feature-oriented React 19 SPA lazy-loads / (landing), /chat (streaming + cognitive telemetry + MCP drawer), /cozmo (2D/3D maps + live stream), and /bachelor-thesis.",
+        "Strict TypeScript build, shared ThemeBackdrop shader system, ErrorBoundary root, and automated offline unit/security regression suites."
       ]
     }
   ]

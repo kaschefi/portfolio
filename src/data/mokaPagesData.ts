@@ -88,7 +88,7 @@ async def process_user_utterance(user_input: str, thread_id: str = "cozmo_defaul
     subtitle: "Sub-6ms Semantic Reflexes & Hardware Safety Interceptor",
     discipline: "Reflex Kinematics & Sub-6ms Edge Routing",
     thesis: "Overcoming Physical Robotics Latency Dilemma via Sub-6ms FastEmbed Reflexes and Event-Driven Motor Interception",
-    image: "/moka/router_benchmark.webp",
+    image: "/moka/router_benchmark.png",
     imageCaption: "LangSmith 57-Case Benchmark: Monolithic LLM Baseline (A) vs. MoKa Two-Layer Router (B) achieving 93.0% routing accuracy, 83% token reduction, and ~45ms P50 latency.",
     overview:
       "Physical robotic assistants cannot afford the 1,500ms+ latency of standard LLM reasoning loops for motor safety. MoKa implements a Layer 1 FastEmbed semantic router (BAAI/bge-small-en-v1.5) executing in 5.5ms (median P50), intercepting physical kinematics, emergency halts, and system utilities with 0 LLM tokens and 100% accuracy on physical commands.",

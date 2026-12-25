@@ -4,7 +4,7 @@
 export function getAssetDataUris() {
   return {
     mokaDataUri: '/moka/moka_icon.webp',
-    benchDataUri: '/moka/router_benchmark.webp',
+    benchDataUri: '/moka/router_benchmark.png',
     cozmoSketchDataUri: '/moka/cozmo_hardware_sketch.webp',
     joinAppDataUri: '/joinapp/joinapp.webp',
     figmaDataUri: '/sawyer-robot/sawyerRobot.webp',

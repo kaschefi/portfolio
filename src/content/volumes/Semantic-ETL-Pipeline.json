@@ -1,114 +1,122 @@
 {
   "id": "cursor",
   "title": "Semantic-ETL-Pipeline",
-  "subtitle": "Multi-Modal Ingestion & Grounded RAG Microservice",
-  "discipline": "Distributed Data Systems",
-  "note": "Layout-aware multi-modal document extraction, dual-store hybrid search (Pinecone + SQLite FTS5), and sub-30ms FlashRank reranking.",
-  "deck": "An enterprise-grade, containerized multi-modal ETL and grounded RAG microservice: layout-aware Docling v2 extraction, parallel VLM diagram transcription, semchunk semantic windowing, Reciprocal Rank Fusion (Pinecone 1024-d + SQLite FTS5 BM25), and local ONNX FlashRank cross-encoder reranking.",
+  "subtitle": "Multimodal PDF Ingestion & Hybrid Grounded RAG Microservice",
+  "discipline": "AI Data Engineering",
+  "note": "FastAPI microservice turning complex PDFs into dual-indexed semantic and lexical stores for citation-grounded RAG.",
+  "deck": "A containerized Semantic ETL pipeline and grounded RAG service built with FastAPI, Docling, Pinecone, and SQLite FTS5. It extracts text, Markdown tables, and technical diagrams, enriches chunks concurrently via pluggable LLMs, and serves streaming answers fused with Reciprocal Rank Fusion and local ONNX FlashRank cross-encoder reranking.",
   "binding": "Citron cloth · black gloss foil",
   "format": "140 × 210 mm · FH Campus Wien Edition",
-  "theme": "Semantic ETL · multi-modal document intelligence",
+  "theme": "Microservice · Multimodal ETL & Hybrid RAG",
   "projectDetails": {
-    "name": "Semantic-ETL-Pipeline: Multi-Modal Ingestion & Grounded RAG",
-    "category": "Distributed Systems & Vector Computing",
+    "name": "Semantic ETL Pipeline & Grounded RAG Microservice",
+    "category": "Applied AI / Backend Systems",
     "timeframe": "2026",
-    "institution": "FH Campus Wien · Enterprise AI Systems",
-    "role": "Lead Data & AI Systems Architect",
-    "summary": "Increased downstream retrieval MRR by +171.0% (0.1476 → 0.4000) and reduced reranking latency by 47.5x (46,223ms → 972.68ms E2E) by replacing naive fixed-size chunking and generative LLM reranking with Docling v2 layout parsing, semchunk semantic windowing, Dual-Path Hybrid Search (Pinecone 1024-d + SQLite FTS5 BM25 via RRF), and local ONNX FlashRank cross-encoder scoring.",
-    "problem": "Traditional PDF extraction flattens relational tables into unparseable noise, discards embedded diagrams, fractures sentences with fixed-character chunking (12 broken tables in baseline tests), and suffers 46+ second bottlenecks and 429 quota failures under generative LLM reranking.",
-    "solution": "Achieved 100.0% structural boundary preservation (0 table fractures) and +50.0% Recall@5 lift over dense-only search (0.24 → 0.36 across 25 queries) by building an async ETL microservice with Docling v2, Azure gpt-4.1-nano VLM & metadata enrichment, SQLite WAL job persistence, asymmetric Pinecone + FTS5 RRF retrieval, and local ONNX FlashRank reranking.",
+    "institution": "Personal",
+    "role": "Author & Backend/AI Engineer",
+    "summary": "An end-to-end FastAPI microservice that parses multi-element PDFs with Docling v2, captions filtered diagrams concurrently via vision LLMs, and chunks documents with layout-aware semchunk windowing into 1024-d Pinecone vectors and a SQLite FTS5 BM25 index. Evaluated across a 5-suite benchmark harness and 8 offline pytest checks, semantic chunking achieved 100.0% boundary preservation (+171.0% downstream MRR lift over a 1200-char fixed baseline), metadata enrichment hit 100.0% Pydantic schema conformance, and dual-path hybrid search with FlashRank reached +50.0% Recall@5 over dense-only retrieval.",
+    "problem": "Naive fixed-size PDF chunking fractures Markdown tables and headers, while dense-only retrieval misses exact technical acronyms and generative LLM reranking introduces severe latency and rate-limit failures.",
+    "solution": "Strict Pydantic contracts connect Docling layout extraction, VLM diagram captioning, atomic-table semchunk windowing, dual Pinecone + SQLite FTS5 indexing, RRF fusion, and local CPU ONNX FlashRank reranking inside a crash-safe SQLite-WAL async job service.",
     "keyMetrics": [
       {
+        "label": "Boundary Integrity",
+        "value": "100% (0 fractures)"
+      },
+      {
         "label": "Chunking MRR Lift",
-        "value": "+171.0% (0.1476 → 0.4000)"
+        "value": "+171.0% vs naive"
       },
       {
-        "label": "Table Fractures",
-        "value": "0 (100.0% Intact vs 12 Broken)"
+        "label": "Hybrid+Rerank Rec@5",
+        "value": "+50.0% vs dense"
       },
       {
-        "label": "Hybrid Recall@5 Lift",
-        "value": "+50.0% vs Dense (0.24 → 0.36)"
-      },
-      {
-        "label": "Reranker Speedup",
-        "value": "47.5x (~21ms ONNX vs 46.2s LLM)"
+        "label": "Schema Conformance",
+        "value": "100% Pydantic"
       }
     ],
     "techStack": [
-      "Python 3.13",
-      "FastAPI (SSE Streaming)",
-      "Docling v2.114 (RapidOCR)",
+      "Python 3.11+",
+      "FastAPI",
+      "Uvicorn",
+      "Pydantic v2",
+      "Docling",
       "semchunk",
-      "Azure AI Foundry (gpt-4.1-nano) / Groq",
-      "Pinecone (llama-text-embed-v2, 1024-d)",
-      "SQLite FTS5 (BM25) & WAL",
-      "FlashRank ONNX (MiniLM-L-12-v2)",
-      "Pydantic v2 & Docker"
+      "Azure AI Foundry (gpt-4.1-nano)",
+      "Groq",
+      "Pinecone (llama-text-embed-v2)",
+      "SQLite FTS5 (BM25)",
+      "FlashRank (ONNX Runtime)",
+      "Docker Compose",
+      "pytest"
     ],
-    "githubUrl": "https://github.com/kaschefi",
-    "liveUrl": "https://github.com/kaschefi",
-    "architectureDescription": "End-to-end containerized ETL and grounded RAG microservice: Docling v2 layout/table/image extraction, semaphore-bounded Azure/Groq VLM captioning, layout-preserving semchunk windowing, concurrent Pydantic metadata enrichment, dual-write indexing (Pinecone 1024-d + SQLite FTS5 BM25), RRF (k=60) + FlashRank cross-encoder retrieval, and SSE-streamed citation generation."
+    "githubUrl": "https://github.com/kaschefi/Semantic-ETL-Pipeline",
+    "architectureDescription": "Two pipelines share Pydantic data contracts (ExtractedElement, ChunkMetadata, FinalVectorPayload) and persistent SQLite WAL databases. Ingestion runs synchronously or via HTTP 202 background jobs through PDFParserEngine, MultimodalVisionEngine, SemanticChunker, ChunkEnricher, and dual Pinecone + FTS5 loading. Querying executes cold-start BM25 sync, parallel dense (Top-16) and sparse (Top-16) retrieval, RRF fusion (k=60), FlashRank reranking (Top-3), and grounded citation synthesis over JSON or Server-Sent Events."
   },
   "chapters": [
     {
       "number": "01",
-      "title": "Multi-Modal Ingestion Architecture",
-      "subtitle": "Layout-Aware Parsing, Image Filtering & Dual-Store Indexing",
-      "content": "Eliminated visual data loss and duplicate vector writes (idempotent MD5 chunk IDs across 1024-d Pinecone and SQLite FTS5) by engineering a decoupled extraction stage using Docling v2.114 (1.5x render scale) with heuristic noise filtering (dropping decorative icons <75px or aspect ratio >8.0) and concurrent VLM diagram transcription.",
+      "title": "Multimodal Extraction & Vision",
+      "subtitle": "Docling Layout Parsing and Concurrent VLM Captioning",
+      "content": "PDFParserEngine wraps Docling DocumentConverter at a 1.5x image scale to balance visual clarity against RAM usage, preserving page provenance across text, Markdown tables, and images. Extracted pictures smaller than 75px or exceeding an 8:1 aspect ratio are filtered out to skip icons and divider lines before MultimodalVisionEngine captions remaining diagrams concurrently through an asyncio semaphore-bounded provider call.",
+      "codeSnippet": "pil_image = element.get_image(doc)\nw, h = pil_image.size\naspect_ratio = max(w, h) / max(min(w, h), 1)\nif w < 75 or h < 75 or aspect_ratio > 8.0:\n    continue\nimage_filename = f\"extracted_img_p{page_num}_{uuid.uuid4().hex[:8]}.png\"\nfull_cache_path = os.path.join(settings.CACHE_DIR, image_filename)\npil_image.save(full_cache_path)\nparsed_elements.append(ExtractedElement(\n    content=f\"[Image Extraction Reference: {image_filename}]\",\n    element_type=\"Image\", source_page=page_num, image_cache_path=full_cache_path\n))",
       "highlights": [
-        "Preserved 100% of relational table syntax as Markdown grids via Docling v2 TableItem export",
-        "Cut unnecessary VLM token spend by filtering decorative icons (<75px) and dividers (aspect ratio >8.0) before batching diagrams",
-        "Eliminated duplicate embeddings on re-ingestion by generating deterministic MD5 content IDs",
-        "Synchronized dual storage by writing 1024-d passage vectors to Pinecone and full-text tokens to SQLite FTS5 (Porter stemmer)"
+        "Exports TableItem nodes directly to Markdown grids with doc-scoped references to avoid deprecation issues.",
+        "Reduces Docling rendering scale from 2.0x to 1.5x to cut memory pressure on large PDFs.",
+        "Filters out decorative icons, bullets, and thin dividers using w/h >= 75px and aspect ratio <= 8.0.",
+        "Isolates per-image render errors and swaps image refs in place with [Visual Image Summary] text via Azure/Groq VLMs."
       ]
     },
     {
       "number": "02",
-      "title": "Async Concurrency & Crash-Safe Jobs",
-      "subtitle": "SQLite WAL Job Queue, Semaphores & Provider Fallbacks",
-      "content": "Accelerated batch AI metadata enrichment by 32.4x (1.86s for 11 chunks vs 60.20s serial Groq execution, with 909.31ms p50 latency) and achieved 100.0% schema conformance and category agreement by parallelizing Azure gpt-4.1-nano calls under asyncio semaphores (CONCURRENCY_LIMIT=10) backed by a persistent SQLite WAL job queue.",
+      "title": "Semantic Chunking & Enrichment",
+      "subtitle": "Atomic Tables, Boundary Breaks, and Typed LLM Metadata",
+      "content": "SemanticChunker combines structural rules with semchunk sentence-level splitting so oversized prose is divided without splitting tables. It triggers window breaks on size overflow (1200 chars), new headers after 250 chars, or large tables after 200 chars, applying one-element sliding overlap. ChunkEnricher then runs parallel LLM calls behind an asyncio semaphore (default 10) to produce validated ChunkMetadata records with summaries, keywords, categories, and parent_context_id pointers.",
+      "codeSnippet": "should_break = (\n    (current_length + element_len > self.max_chunk_chars and current_chunk) or\n    (is_header and current_length > 250) or\n    (is_table and current_length > 200 and element_len > 400)\n)\nif should_break and current_chunk:\n    chunks.append(current_chunk)\n    current_chunk = (\n        current_chunk[-self.overlap_elements:]\n        if self.overlap_elements < len(current_chunk) else current_chunk\n    )\n    current_length = sum(len(el.content) for el in current_chunk)",
       "highlights": [
-        "Achieved 100.0% ChunkMetadata Pydantic validity and 100.0% category agreement by enforcing JSON-mode prompts and schema-echo guards",
-        "Prevented HTTP timeouts on heavy PDFs by returning HTTP 202 Accepted and persisting job state in SQLite WAL (data/jobs.db)",
-        "Protected downstream LLM quotas via asyncio.Semaphore throttling (CONCURRENCY_LIMIT=10) and pluggable Azure/Groq provider factories",
-        "Prevented disk bloat in containerized runs via automatic age-based cache purging (clean_cache_directory)"
+        "Achieved 100.0% boundary preservation (0 fractures) vs 7.69% (12 fractures) for a 1200-char naive baseline.",
+        "Lifted downstream retrieval MRR by +171.0% (0.4000 vs 0.1476), Recall@3 and Recall@5 by +100.0%, and NDCG@5 by +114.88%.",
+        "Enforces ChunkMetadata Pydantic validation with 100.0% schema conformance and 100.0% category agreement at 909.31ms p50.",
+        "Abstracts Azure AI Foundry (gpt-4.1-nano) and Groq (openai/gpt-oss-120b / qwen/qwen3.6-27b) behind BaseLLMProvider."
       ]
     },
     {
       "number": "03",
-      "title": "Layout-Aware Semantic Chunking",
-      "subtitle": "Structural Breakpoints & semchunk Clause Splitting",
-      "content": "Lifted downstream retrieval MRR by +171.0% (0.1476 → 0.4000), Recall@5 by +100.0% (0.30 → 0.60), and NDCG@5 by +114.88% (0.2104 → 0.4521) compared to a 1200-char fixed-window baseline by keeping Markdown tables atomic, breaking on headers (>250 chars), and applying semchunk sentence splitting with element overlap.",
+      "title": "Dual-Store Indexing & RRF",
+      "subtitle": "Pinecone Dense Vectors Meet SQLite FTS5 BM25",
+      "content": "VectorDatabaseClient generates deterministic MD5 chunk IDs and 1024-d Pinecone llama-text-embed-v2 embeddings using asymmetric input_type values (passage at ingest, query at search), then mirrors chunks into a local SQLite FTS5 inverted index using the porter unicode61 tokenizer. At query time, ContextRetriever fetches up to 16 hits from each path—auto-syncing BM25 from Pinecone on cold namespaces—and merges rankings with Reciprocal Rank Fusion (k=60).",
+      "codeSnippet": "def reciprocal_rank_fusion(dense_results, sparse_results, k=60, top_n=10):\n    rrf_scores, doc_registry = {}, {}\n    for rank, doc in enumerate(dense_results, start=1):\n        doc_id = doc.get(\"id\") or str(hash(doc.get(\"text\", \"\")[:50]))\n        doc_registry[doc_id] = doc\n        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + (1.0 / (k + rank))\n    for rank, doc in enumerate(sparse_results, start=1):\n        doc_id = doc.get(\"id\") or str(hash(doc.get(\"text\", \"\")[:50]))\n        doc_registry.setdefault(doc_id, doc)\n        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + (1.0 / (k + rank))\n    return sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:top_n]",
       "highlights": [
-        "Eliminated structural fractures completely (0 broken tables vs 12 fractures / 7.69% preservation in naive fixed chunking)",
-        "Preserved cross-boundary context by grouping elements up to 1200 chars with sliding element overlap (OVERLAP_ELEMENTS=1)",
-        "Prevented mid-sentence splits in oversized prose using semchunk linguistic boundary decomposition",
-        "Enriched every window with AI summaries, lowercase search_tokens, and parent_context_id provenance"
+        "Combines 1024-d cosine serverless Pinecone search (386.83ms p50) with local FTS5 BM25 prefix queries (2.25ms p50).",
+        "Extracts up to 50 lowercase alphanumeric and AI-generated search_tokens per chunk for exact acronym recall.",
+        "Executes cold-start sync_from_pinecone_if_empty to rebuild local FTS5 state automatically on empty namespaces.",
+        "Hybrid RRF (no rerank) achieved 0.2260 MRR and 0.40 Recall@5 across 25 queries, outperforming both single-path baselines."
       ]
     },
     {
       "number": "04",
-      "title": "Dual-Path Hybrid Search & FlashRank",
-      "subtitle": "Asymmetric Embeddings, RRF Fusion & Sub-30ms ONNX Reranking",
-      "content": "Increased Recall@5 by +50.0% (0.24 → 0.36) and cut reranking latency by 47.5x (46,223ms → 972.68ms E2E p50; ~21ms ONNX inference) across 25 benchmark queries by enforcing asymmetric embedding polarity (passage vs query), fusing Pinecone dense hits with 2.25ms SQLite FTS5 BM25 hits via RRF (k=60), and reranking locally with FlashRank.",
+      "title": "ONNX Reranking & Grounded RAG",
+      "subtitle": "From Brittle LLM Rerankers to Deterministic FlashRank",
+      "content": "Early benchmarks documented in reranker_investigation.md showed generative LLM listwise reranking regressing MRR by 36.01% due to 3-item candidate truncation, comma-less JSON arrays like [12345678], and Groq 429 daily token limits. Replacing it with a singleton FlashRank ONNX cross-encoder (ms-marco-MiniLM-L-12-v2) delivers deterministic cross-attention scoring over composite [category] summary text passages, feeding the top 3 blocks into SemanticRAGAgent with strict bracketed citation rules.",
+      "codeSnippet": "rerank_req = RerankRequest(query=query, passages=passages)\nranked_results = self.ranker.rerank(rerank_req)\nreranked_candidates = []\nfor item in ranked_results[:top_n]:\n    original_candidate = item[\"meta\"]\n    original_candidate[\"rerank_score\"] = float(item[\"score\"])\n    original_candidate[\"score\"] = float(item[\"score\"])\n    reranked_candidates.append(original_candidate)\nreturn reranked_candidates",
       "highlights": [
-        "Resolved dense vs lexical calibration issues by merging top-16 Pinecone and top-16 BM25 candidates via Reciprocal Rank Fusion (k=60)",
-        "Eliminated 429 quota failures and 46.2s API bottlenecks by replacing LLM listwise reranking with local CPU FlashRank (ms-marco-MiniLM-L-12-v2)",
-        "Fixed contrastive embedding drift by strictly separating input_type='passage' at indexing and input_type='query' at search",
-        "Ensured cold-start resilience by auto-hydrating SQLite FTS5 from Pinecone whenever a namespace is empty locally"
+        "Replaced rate-limited LLM listwise reranking with local CPU ONNX FlashRank (~20ms step, zero token cost).",
+        "Reached 0.2197 MRR (+4.27% vs dense-only) and 0.36 Recall@5 (+50.0% vs dense-only) with 972.68ms E2E p50 latency.",
+        "Instructs the LLM to cite [1], [2] inline and emit a fixed refusal sentence when context is insufficient.",
+        "Supports both JSON answers with source snippets (/agent/query) and SSE token streaming (/agent/query/stream)."
       ]
     },
     {
       "number": "05",
-      "title": "Production Benchmarks & Grounded RAG",
-      "subtitle": "Empirical Ablation, Concurrency Testing & SSE Citations",
-      "content": "Achieved 100.0% request reliability across 1–10 concurrent workers (peaking at 0.35 RPS at c=5 with 1.81x p50 degradation at c=10) and cut Time-to-First-Token below 750ms by pairing FastAPI SSE streaming (/agent/query/stream) with strict top-3 grounded prompt injection and bracketed [1]–[3] citations.",
+      "title": "Async Jobs, Docker & Benchmarks",
+      "subtitle": "Crash-Safe Persistence, Multi-Stage Image, and 5-Suite Harness",
+      "content": "Heavy ingestion requests return HTTP 202 Accepted immediately through FastAPI BackgroundTasks while JobManager persists state (queued, processing, completed, failed) and JSON summaries in SQLite WAL mode (data/jobs.db), paired with age-based cache cleanup. The service ships as a two-stage python:3.11-slim Docker image pre-installing CPU-only PyTorch to avoid multi-gigabyte CUDA wheels, and includes 8 offline pytest tests plus a 5-suite empirical benchmark runner.",
+      "codeSnippet": "def _get_connection(self) -> sqlite3.Connection:\n    conn = sqlite3.connect(self.db_path, check_same_thread=False, timeout=30.0)\n    conn.row_factory = sqlite3.Row\n    conn.execute(\"PRAGMA journal_mode=WAL;\")\n    conn.execute(\"PRAGMA synchronous=NORMAL;\")\n    return conn",
       "highlights": [
-        "Validated system correctness offline with 8/8 deterministic pytest unit and persistence recovery tests",
-        "Reduced perceived answer latency from 4.94s p50 to <750ms TTFT via async Server-Sent Events token streaming",
-        "Enforced zero-hallucination guardrails requiring inline [1], [2] citations and explicit refusal when context is insufficient",
-        "Quantified every stage via an automated 5-suite benchmark harness outputting reproducible Markdown and JSON reports"
+        "Verifies SQLite job recovery across simulated restarts alongside IR math, dataset, and reporter checks in 8 offline tests.",
+        "Maintained 100.0% success across c=1, 5, and 10 load tiers (4938.5ms p50 at c=1, peak 0.35 RPS at c=5, 1.81x p50 at c=10).",
+        "Profiled single-doc ingestion at 95.04s total: 3.51s parse, 2.95s vision, 0.04s chunk, 1.86s enrich, and 86.68s dual upsert.",
+        "Uses a two-stage slim Dockerfile with CPU-only PyTorch wheels, mounted ./data persistence, and /health container checks."
       ]
     }
   ]
